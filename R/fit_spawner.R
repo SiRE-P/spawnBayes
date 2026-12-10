@@ -4,6 +4,12 @@
 #'
 #' The input data must contain a `date` column and a
 #' `spawner_counts` column.
+#' 
+#' #' When user-specified abundance priors are not provided,
+#' spawnBayes generates default abundance priors from
+#' historical trapezoidal area-under-the-curve (TAUC)
+#' abundance estimates when an assumed residence time is
+#' supplied.
 #'
 #' Optional `group`, `observer_efficiency`, `coverage`, and
 #' `survey_error_group` columns may also be supplied.
@@ -38,12 +44,14 @@
 #' @param abundance Prior estimate of spawner abundance.
 #'   For multi-group analyses this may be supplied separately
 #'   for each group. If NULL, default values are estimated
-#'   from the observed counts.
+#'   from historical trapezoidal area-under-the-curve (TAUC)
+#'   abundance estimates when `assumed_residence` is supplied.
+#'   Otherwise, a heuristic based on observed peak counts is used.
 #' @param assumed_residence Assumed mean residence time (days), also known as survey life.
 #'   If supplied, this value is used to construct the residence-time
 #'   prior and to calculate traditional trapezoidal area under the curve (TAUC)
-#'   abundance estimates. If NULL, the default spawnBayes residence-time prior
-#'   is used and TAUC estimates are not calculated.
+#'   abundance estimates used when generating default abundance priors.
+#'   If NULL, the default spawnBayes residence-time prior is used.
 #' @param arrival_peak Expected peak arrival date. If NULL,
 #'   a default value is estimated using the survey-date
 #'   quantile specified by `arrival_quantile`.

@@ -29,13 +29,15 @@ Optional columns include \code{group}, \code{observer_efficiency},
 \item{abundance}{Prior estimate of spawner abundance.
 For multi-group analyses this may be supplied separately
 for each group. If NULL, default values are estimated
-from the observed counts.}
+from historical trapezoidal area-under-the-curve (TAUC)
+abundance estimates when \code{assumed_residence} is supplied.
+Otherwise, a heuristic based on observed peak counts is used.}
 
 \item{assumed_residence}{Assumed mean residence time (days), also known as survey life.
 If supplied, this value is used to construct the residence-time
 prior and to calculate traditional trapezoidal area under the curve (TAUC)
-abundance estimates. If NULL, the default spawnBayes residence-time prior
-is used and TAUC estimates are not calculated.}
+abundance estimates used when generating default abundance priors.
+If NULL, the default spawnBayes residence-time prior is used.}
 
 \item{arrival_peak}{Expected peak arrival date. If NULL,
 a default value is estimated using the survey-date
@@ -79,6 +81,12 @@ Fit the spawnBayes model to repeated spawner-count surveys.
 \details{
 The input data must contain a \code{date} column and a
 \code{spawner_counts} column.
+
+#' When user-specified abundance priors are not provided,
+spawnBayes generates default abundance priors from
+historical trapezoidal area-under-the-curve (TAUC)
+abundance estimates when an assumed residence time is
+supplied.
 
 Optional \code{group}, \code{observer_efficiency}, \code{coverage}, and
 \code{survey_error_group} columns may also be supplied.
