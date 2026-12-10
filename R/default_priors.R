@@ -64,13 +64,37 @@ default_priors <- function(data, abundance = NULL, assumed_residence = NULL, arr
   
   spread_guess <- max(median(survey_spans$survey_span, na.rm = TRUE) / 6, 2)
   
-  abundance_priors <- annual_peaks |>
-    dplyr::group_by(group) |>
-    dplyr::summarise(
-      mean =  stats::median(peak_count * 1.5, na.rm = TRUE),
-      sdlog =  max(stats::sd(log(pmax(peak_count * 1.5, 1)), na.rm = TRUE ), 0.5),
-      .groups = "drop"
-    )
+  TAUC <- compute_TAUC(data, assumed_residence)
+  
+  if (!is.null(TAUC)) {
+    
+    abundance_priors <- TAUC |>
+      dplyr::group_by(group) |>
+      dplyr::summarise(
+        mean = stats::median(TAUC, na.rm = TRUE),
+        sdlog = max(
+          stats::sd(log(pmax(TAUC, 1)), na.rm = TRUE),
+          0.5,
+          na.rm = TRUE
+        ),
+        .groups = "drop"
+      )
+    
+  } else {
+    
+    abundance_priors <- annual_peaks |>
+      dplyr::group_by(group) |>
+      dplyr::summarise(
+        mean = stats::median(peak_count * 1.5, na.rm = TRUE),
+        sdlog = max(
+          stats::sd(log(pmax(peak_count * 1.5, 1)), na.rm = TRUE),
+          0.5,
+          na.rm = TRUE
+        ),
+        .groups = "drop"
+      )
+    
+  }
   
   if (!is.null(abundance)) {
     
@@ -115,14 +139,16 @@ default_priors <- function(data, abundance = NULL, assumed_residence = NULL, arr
     }
     
   }
-  
-  
-  
+
   if (is.null(arrival_peak))
     arrival_peak <- median(arrival_dates$arrival_yday, na.rm = TRUE)
   
-  arrival_peak_sd <- max(sd(arrival_dates$arrival_yday, na.rm = TRUE), 5)
-
+  arrival_peak_sd <- max(
+    sd(arrival_dates$arrival_yday, na.rm = TRUE),
+    5,
+    na.rm = TRUE
+  )
+  
   exit_lag_prior_mean <- if (is.null(assumed_residence)) {
     log(11 - 1)
   } else {
