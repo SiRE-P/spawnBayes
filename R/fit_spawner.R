@@ -71,7 +71,10 @@
 #' @param iter_warmup Number of warmup iterations per chain.
 #' @param iter_sampling Number of post-warmup iterations per chain.
 #' @param adapt_delta Stan adaptation target acceptance rate.
-#' @param refresh refresh Frequency of CmdStan progress updates.
+#' @param adapt_delta Stan adaptation target acceptance rate.
+#' @param max_treedepth Maximum tree depth used by the
+#'   Stan NUTS sampler. Larger values may improve sampling
+#'   for complex models at the cost of longer run times.
 #'
 #' @return A `spawnBayes_fit` object containing the fitted
 #' model, processed survey data, annual TAUC estimates when
@@ -92,7 +95,8 @@ fit_spawner <- function(
     iter_warmup = 1000,
     iter_sampling = 1000,
     refresh = 100, 
-    adapt_delta = 0.95
+    adapt_delta = 0.95,
+    max_treedepth = 12
 ) {
   
   trim_repeated_zeros <- function(x) {
@@ -203,6 +207,7 @@ fit_spawner <- function(
     iter_warmup = iter_warmup,
     iter_sampling = iter_sampling,
     adapt_delta = adapt_delta, 
+    max_treedepth = max_treedepth,
     refresh = refresh
   )
   

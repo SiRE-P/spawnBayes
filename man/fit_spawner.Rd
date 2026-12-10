@@ -17,7 +17,8 @@ fit_spawner(
   iter_warmup = 1000,
   iter_sampling = 1000,
   refresh = 100,
-  adapt_delta = 0.95
+  adapt_delta = 0.95,
+  max_treedepth = 12
 )
 }
 \arguments{
@@ -65,9 +66,11 @@ reduces the influence of anomalous surveys on model fitting.}
 
 \item{iter_sampling}{Number of post-warmup iterations per chain.}
 
-\item{refresh}{refresh Frequency of CmdStan progress updates.}
-
 \item{adapt_delta}{Stan adaptation target acceptance rate.}
+
+\item{max_treedepth}{Maximum tree depth used by the
+Stan NUTS sampler. Larger values may improve sampling
+for complex models at the cost of longer run times.}
 }
 \value{
 A \code{spawnBayes_fit} object containing the fitted
