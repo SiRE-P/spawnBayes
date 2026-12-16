@@ -16,7 +16,7 @@ Multiple intervals may be supplied (e.g., \code{c(66, 95)}).}
 of groups to include.}
 }
 \value{
-A data frame containing group, year, day,
+A data frame containing group, year, date, day,
 median predicted abundance (\code{fish}), and lower and upper
 credible interval bounds for each requested interval.
 }
