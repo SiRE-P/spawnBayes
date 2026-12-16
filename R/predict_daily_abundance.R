@@ -9,7 +9,7 @@
 #' @param groups Optional character vector specifying a subset
 #' of groups to include.
 #'
-#' @return A data frame containing group, year, day,
+#' @return A data frame containing group, year, date, day,
 #' median predicted abundance (`fish`), and lower and upper
 #' credible interval bounds for each requested interval.
 #'
@@ -69,6 +69,8 @@ predict_daily_abundance <- function(fit, CI = c(66, 95), groups = NULL) {
       fish = apply(live, 2, median)
     )
     
+    curve_dat$date <- as.Date(paste0(curve_dat$year, "-01-01")) + curve_dat$day - 1
+    
     for (ci in CI) {
       
       alpha <- (1 - ci / 100) / 2
@@ -84,5 +86,8 @@ predict_daily_abundance <- function(fit, CI = c(66, 95), groups = NULL) {
     spawn_curves[[i]] <- curve_dat
   }
   
-  dplyr::bind_rows(spawn_curves)
+  ci_cols <- unlist(lapply(CI, function(ci) paste0(c("lower_", "upper_"), ci)))
+  
+  dplyr::bind_rows(spawn_curves) |>
+    dplyr::select(group, year, date, day, fish, dplyr::all_of(ci_cols))
 }
